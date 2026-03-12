@@ -1,0 +1,56 @@
+{
+    "tables": [
+        {
+            "name": "users",
+            "columns": [
+                { "name": "id", "type": "INT", "primaryKey": true, "autoIncrement": true },
+                { "name": "username", "type": "VARCHAR(50)", "unique": true, "notNull": true },
+                { "name": "email", "type": "VARCHAR(100)", "unique": true, "notNull": true },
+                { "name": "password", "type": "VARCHAR(255)", "notNull": true },
+                { "name": "phone", "type": "VARCHAR(20)" },
+                { "name": "created_at", "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" },
+                { "name": "updated_at", "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
+            ]
+        },
+        {
+            "name": "products",
+            "columns": [
+                { "name": "id", "type": "INT", "primaryKey": true, "autoIncrement": true },
+                { "name": "name", "type": "VARCHAR(255)", "notNull": true },
+                { "name": "description", "type": "TEXT" },
+                { "name": "price", "type": "DECIMAL(10,2)", "notNull": true },
+                { "name": "stock", "type": "INT", "default": 0 },
+                { "name": "category_id", "type": "INT", "foreignKey": "categories.id" },
+                { "name": "created_at", "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
+            ]
+        },
+        {
+            "name": "categories",
+            "columns": [
+                { "name": "id", "type": "INT", "primaryKey": true, "autoIncrement": true },
+                { "name": "name", "type": "VARCHAR(100)", "notNull": true },
+                { "name": "description", "type": "TEXT" }
+            ]
+        },
+        {
+            "name": "orders",
+            "columns": [
+                { "name": "id", "type": "INT", "primaryKey": true, "autoIncrement": true },
+                { "name": "user_id", "type": "INT", "notNull": true, "foreignKey": "users.id" },
+                { "name": "total_amount", "type": "DECIMAL(10,2)", "notNull": true },
+                { "name": "status", "type": "VARCHAR(50)", "default": "pending" },
+                { "name": "created_at", "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
+            ]
+        },
+        {
+            "name": "order_items",
+            "columns": [
+                { "name": "id", "type": "INT", "primaryKey": true, "autoIncrement": true },
+                { "name": "order_id", "type": "INT", "notNull": true, "foreignKey": "orders.id" },
+                { "name": "product_id", "type": "INT", "notNull": true, "foreignKey": "products.id" },
+                { "name": "quantity", "type": "INT", "notNull": true },
+                { "name": "unit_price", "type": "DECIMAL(10,2)", "notNull": true }
+            ]
+        }
+    ]
+}
