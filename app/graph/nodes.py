@@ -23,7 +23,7 @@ def _extract_content(msg):
 def classify_node(state):
     msg = state["messages"][-1]
     question = _extract_content(msg)
-    prompt = CLASSIFY_P  ROMPT + question
+    prompt = CLASSIFY_PROMPT + question
     result = llm.invoke(prompt)
     return {
         "intent": result.content.strip()
